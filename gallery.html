@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gallery | Wildlife in Kerala</title>
+    <meta name="description" content="Photographic guide to the animals and habitats of Kerala." />
+    <link rel="icon" href="images/sun.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="contact.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="gallery">
+    <header>
+      <a class="logo" href="index.html"
+        ><img src="images/sun.svg" alt="" /><span>Wildlife<small>in Kerala</small></span></a
+      >
+      <nav id="navigation">
+        <a href="journeys.html">Packages</a><a href="destinations.html">Destinations</a
+        ><a aria-current="page" href="gallery.html">Gallery</a><a href="field-notes.html">Field notes</a
+        ><a href="about-us.html">About us</a>
+      </nav>
+      <a class="btn" href="plan.html">Plan your trip</a
+      ><button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+        <i></i><i></i>
+      </button>
+    </header>
+    <main>
+      <section>
+        <small>Wildlife gallery</small>
+        <h1>Wildlife of Kerala</h1>
+        <p>
+          Choose a subject to add to your trip. Every image here was photographed in Kerala. Sightings
+          vary by season and habitat.
+        </p>
+        <div class="filters">
+          <button aria-pressed="true">All</button><button aria-pressed="false">Mammals</button
+          ><button aria-pressed="false">Birds</button><button aria-pressed="false">Landscapes</button>
+        </div>
+        <div class="grid">
+          <button data-category="Mammals">
+            <img
+              loading="lazy"
+              data-trip="7"
+              src="images/periyar-elephants.webp"
+              alt="Elephants in Periyar"
+            /><span>Elephants in Periyar</span></button
+          ><button data-category="Birds">
+            <img loading="lazy" data-trip="0" src="images/hornbill.webp" alt="Great hornbill" /><span
+              >Great hornbill</span
+            ></button
+          ><button data-category="Mammals">
+            <img loading="lazy" data-trip="5" src="images/nilgiri-tahr.webp" alt="Nilgiri tahr" /><span
+              >Nilgiri tahr</span
+            ></button
+          ><button data-category="Mammals">
+            <img
+              loading="lazy"
+              data-trip="4"
+              src="images/tiger.webp"
+              alt="Tiger walking through grass"
+            /><span>Tiger walking through grass</span></button
+          ><button data-category="Mammals">
+            <img
+              loading="lazy"
+              data-trip="1"
+              src="images/wayanad-elephants.webp"
+              alt="Elephants in Wayanad"
+            /><span>Elephants in Wayanad</span></button
+          ><button data-category="Birds">
+            <img
+              loading="lazy"
+              data-trip="0"
+              src="images/malabar-trogon.webp"
+              alt="Malabar trogon, Thattekkad"
+            /><span>Malabar trogon, Thattekkad</span></button
+          ><button data-category="Mammals">
+            <img
+              loading="lazy"
+              data-trip="7"
+              src="images/periyar-elephant.webp"
+              alt="Elephant in Periyar"
+            /><span>Elephant in Periyar</span></button
+          ><button data-category="Mammals">
+            <img
+              loading="lazy"
+              data-trip="6"
+              src="images/leopard.webp"
+              alt="Leopard resting on a rock"
+            /><span>Leopard resting on a rock</span></button
+          ><button data-category="Landscapes">
+            <img
+              loading="lazy"
+              data-trip="0"
+              src="images/thattekkad-forest.webp"
+              alt="Thattekkad Bird Sanctuary"
+            /><span>Thattekkad Bird Sanctuary</span></button
+          ><button data-category="Mammals">
+            <img
+              loading="lazy"
+              data-trip="1"
+              src="images/young-tahr.webp"
+              alt="Nilgiri tahr kid, Eravikulam"
+            /><span>Nilgiri tahr kid, Eravikulam</span></button
+          ><button data-category="Landscapes">
+            <img
+              loading="lazy"
+              data-trip="9"
+              src="images/periyar-lake.webp"
+              alt="Periyar Lake, Thekkady"
+            /><span>Periyar Lake, Thekkady</span></button
+          ><button data-category="Landscapes">
+            <img
+              loading="lazy"
+              data-trip="1"
+              src="images/munnar-tea-hills.jpg"
+              alt="Tea hills, Munnar"
+            /><span>Tea hills, Munnar</span>
+          </button>
+        </div>
+      </section>
+      <dialog class="viewer">
+        <button aria-label="Close" class="close">×</button><img alt="" />
+        <div>
+          <button aria-label="Previous" class="prev circle"></button
+          ><button aria-label="Next" class="next circle"></button><output></output><a>Plan a trip</a>
+        </div>
+      </dialog>
+      <section class="call">
+        <h2>Have a species in mind?</h2>
+        <a class="btn" href="plan.html">Plan my trip</a>
+      </section>
+    </main>
+    <footer>
+      <a class="logo" href="index.html"
+        ><img src="images/sun.svg" alt="" /><span>Wildlife<small>in Kerala</small></span></a
+      >
+      <div>
+        <a href="journeys.html">Packages</a> <a href="destinations.html">Destinations</a>
+        <a href="gallery.html">Gallery</a> <a href="field-notes.html">Field notes</a>
+        <a href="about-us.html">About us</a>
+      </div>
+      <p>Wildlife in Kerala · India</p>
+    </footer>
+  </body>
+</html>

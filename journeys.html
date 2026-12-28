@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tour Packages | Wildlife in Kerala</title>
+    <meta
+      name="description"
+      content="Compare private Kerala wildlife itineraries from three to ten days."
+    />
+    <link rel="icon" href="images/sun.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="contact.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="journeys">
+    <header>
+      <a class="logo" href="index.html"
+        ><img src="images/sun.svg" alt="" /><span>Wildlife<small>in Kerala</small></span></a
+      >
+      <nav id="navigation">
+        <a aria-current="page" href="journeys.html">Packages</a
+        ><a href="destinations.html">Destinations</a><a href="gallery.html">Gallery</a
+        ><a href="field-notes.html">Field notes</a><a href="about-us.html">About us</a>
+      </nav>
+      <a class="btn" href="plan.html">Plan your trip</a
+      ><button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+        <i></i><i></i>
+      </button>
+    </header>
+    <main>
+      <section>
+        <small>Kerala wildlife packages</small>
+        <h1>Choose your tour</h1>
+        <p>
+          Explore nine sample itineraries or build a custom holiday. Prices depend on dates and group
+          size. All reserve visits are subject to permission, and sightings vary.
+        </p>
+        <div class="filters" aria-label="Tour interests">
+          <button data-cat="all" aria-pressed="true">All packages</button
+          ><button data-cat="safaris" aria-pressed="false">Wildlife Safaris</button
+          ><button data-cat="birding" aria-pressed="false">Birding Holidays</button
+          ><button data-cat="photography" aria-pressed="false">Photography Tours</button
+          ><button data-cat="mammals" aria-pressed="false">Endemic Mammals</button
+          ><button data-cat="family" aria-pressed="false">Family Wildlife</button>
+        </div>
+        <p id="count" aria-live="polite">10 packages</p>
+        <div class="cards triplist">
+          <a data-groups="safaris birding mammals" href="wild-kerala.html"
+            ><div class="frame">
+              <img loading="lazy" src="images/tiger.webp" alt="Tiger walking through grass" /><span
+                >10 days</span
+              >
+            </div>
+            <small>Moderate walks</small>
+            <h3>Wild Kerala Expedition</h3>
+            <p>
+              Follow hornbill calls in the lowlands, look for tahr above the tea gardens and finish among
+              the waterbirds of Kumarakom.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="mammals photography" href="endemic-mammals.html"
+            ><div class="frame">
+              <img
+                loading="lazy"
+                src="images/nilgiri-tahr.webp"
+                alt="Nilgiri tahr on a rocky slope"
+              /><span>8 days</span>
+            </div>
+            <small>Moderate walks</small>
+            <h3>Western Ghats Endemic Mammals</h3>
+            <p>
+              Search the rainforest canopy for lion-tailed macaques and Nilgiri langurs before heading to
+              the high grasslands for Nilgiri tahr.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="birding photography" href="western-ghats.html"
+            ><div class="frame">
+              <img loading="lazy" src="images/hornbill.webp" alt="Great hornbill on a branch" /><span
+                >8 days</span
+              >
+            </div>
+            <small>Early starts and easy walks</small>
+            <h3>Kerala Birding Holidays</h3>
+            <p>
+              Listen for hornbills in Thattekkad and search Munnar’s highland forests for the
+              white-bellied sholakili.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="photography safaris birding" href="photography.html"
+            ><div class="frame">
+              <img loading="lazy" src="images/leopard.webp" alt="Leopard resting on a rock" /><span
+                >7 days</span
+              >
+            </div>
+            <small>Slow walks and early starts</small>
+            <h3>Wildlife Photography Expedition</h3>
+            <p>
+              Spend a week in Wayanad photographing forest birds, large mammals and the changing light
+              along the forest edge.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="safaris mammals family" href="elephant-encounters.html"
+            ><div class="frame">
+              <img
+                loading="lazy"
+                src="images/periyar-elephant.webp"
+                alt="Wild elephant at Periyar"
+              /><span>4 days</span>
+            </div>
+            <small>Gentle with optional walks</small>
+            <h3>Elephant Encounters</h3>
+            <p>
+              Spend two full days in Periyar watching the shoreline for wild elephant herds and learning
+              to recognise their tracks.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="family mammals" href="highlands.html"
+            ><div class="frame">
+              <img
+                loading="lazy"
+                src="images/wayanad-elephants.webp"
+                alt="Two elephants in the forest"
+              /><span>6 days</span>
+            </div>
+            <small>Gentle with afternoon breaks</small>
+            <h3>Kerala Family Wildlife Holiday</h3>
+            <p>
+              Explore the hills and lake at a child-friendly pace with short outings, wildlife spotting
+              games and afternoons to rest.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="family birding safaris" href="backwaters.html"
+            ><div class="frame">
+              <img
+                loading="lazy"
+                src="images/malabar-trogon.webp"
+                alt="Malabar trogon in the forest"
+              /><span>9 days</span>
+            </div>
+            <small>Easy walks and boat outings</small>
+            <h3>Wildlife &amp; Backwaters</h3>
+            <p>
+              Combine rainforest birding and a Periyar lake outing with slow mornings on Vembanad Lake
+              and a houseboat cruise.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="safaris photography mammals" href="wayanad.html"
+            ><div class="frame">
+              <img
+                loading="lazy"
+                src="images/periyar-elephants.webp"
+                alt="Asian elephants near the water"
+              /><span>3 days</span>
+            </div>
+            <small>Vehicle outings and short walks</small>
+            <h3>Wayanad Wildlife Safari</h3>
+            <p>
+              Explore two sides of Wayanad with safari requests at Muthanga and Tholpetty and time for
+              forest photography.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="safaris birding" href="periyar.html"
+            ><div class="frame">
+              <img
+                loading="lazy"
+                src="images/periyar-lake.webp"
+                alt="Wooded shores of Periyar Lake"
+              /><span>3 days</span>
+            </div>
+            <small>Active with longer walks</small>
+            <h3>Periyar Wilderness Experience</h3>
+            <p>
+              Walk through the forest with a reserve guide and explore Periyar Lake by bamboo raft or
+              boat.
+            </p>
+            <u>View itinerary</u></a
+          ><a data-groups="family photography birding mammals safaris" href="custom.html"
+            ><div class="frame">
+              <img loading="lazy" src="images/munnar-tea-hills.jpg" alt="Tea hills near Munnar" /><span
+                >Flexible</span
+              >
+            </div>
+            <small>Your choice of pace</small>
+            <h3>Custom Wildlife Holidays</h3>
+            <p>
+              Choose your dates, favourite species and preferred pace. Build a private route around the
+              time you have.
+            </p>
+            <u>Build a holiday</u></a
+          >
+        </div>
+      </section>
+      <section class="faq">
+        <h2>Before you book</h2>
+        <details>
+          <summary>How much will my trip cost?</summary>
+          <p>
+            We quote for your group. Dates, room choices, vehicle needs and guiding time affect the
+            price. Include a budget per person with your currency so we can suggest a route that fits.
+          </p>
+        </details>
+        <details>
+          <summary>What’s included?</summary>
+          <p>
+            Ask for a breakdown of stays, meals, transfers, guiding, reserve entry and camera fees. Only
+            the items listed in your written quote are included.
+          </p>
+        </details>
+        <details>
+          <summary>Can I request a particular guide or species?</summary>
+          <p>
+            Tell us your priorities. We check local guide availability and plan around suitable habitats.
+            Neither a specific guide nor a sighting can be guaranteed.
+          </p>
+        </details>
+        <details>
+          <summary>How do I confirm a booking?</summary>
+          <p>
+            Review the itinerary, cancellation terms and payment schedule with us first. Our travel
+            partner Rithu DMC handles payment after you accept the quote. Wait for written confirmation
+            before making onward arrangements.
+          </p>
+        </details>
+      </section>
+      <section class="call">
+        <h2>Have a species in mind?</h2>
+        <a class="btn" href="plan.html">Plan my trip</a>
+      </section>
+    </main>
+    <footer>
+      <a class="logo" href="index.html"
+        ><img src="images/sun.svg" alt="" /><span>Wildlife<small>in Kerala</small></span></a
+      >
+      <div>
+        <a href="journeys.html">Packages</a> <a href="destinations.html">Destinations</a>
+        <a href="gallery.html">Gallery</a> <a href="field-notes.html">Field notes</a>
+        <a href="about-us.html">About us</a>
+      </div>
+      <p>Wildlife in Kerala · India</p>
+    </footer>
+  </body>
+</html>

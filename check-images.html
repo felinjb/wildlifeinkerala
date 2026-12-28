@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Photo checklist</title>
+    <style>
+      body {
+        max-width: 880px;
+        margin: auto;
+        padding: 4%;
+        background: #f5f2e9;
+        color: #071e17;
+        font: 16px/1.5 system-ui;
+      }
+      li {
+        list-style: none;
+        padding: 12px 0;
+        border-top: 1px solid #bbb;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      ul {
+        padding: 0;
+      }
+      img {
+        width: 24%;
+        aspect-ratio: 1.6;
+        object-fit: cover;
+        background: #d9dfd3;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      b {
+        color: #995020;
+      }
+      .ok {
+        color: #176840;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Photo checklist</h1>
+    <p>
+      Save each photo in <code>images/</code> and refresh this page.
+      <a href="index.html">Open homepage</a>
+    </p>
+    <h2 id="total">Checking photos…</h2>
+    <ul></ul>
+    <script>
+      const photos = {
+        "elephants-cover.webp": "Homepage cover, two elephants in a wide landscape",
+        "hornbill.webp": "Great hornbill",
+        "tiger.webp": "Bengal tiger",
+        "leopard.webp": "Indian leopard",
+        "nilgiri-tahr.webp": "Adult Nilgiri tahr",
+        "lion-tailed-macaque.webp": "Lion-tailed macaque",
+        "kingfisher.webp": "Kingfisher",
+        "munnar-tea-hills.jpg": "Munnar tea plantations",
+        "periyar-elephants.webp": "Elephants in Periyar",
+        "periyar-lake.webp": "Periyar Lake and its forested shores",
+        "periyar-elephant.webp": "A single elephant in Periyar",
+        "young-tahr.webp": "Young Nilgiri tahr in Eravikulam",
+        "thattekkad-forest.webp": "Thattekkad forest landscape",
+        "malabar-trogon.webp": "Malabar trogon in Thattekkad",
+        "wayanad-elephants.webp": "Wild elephants in Wayanad",
+      };
+      let ready = 0;
+      function update() {
+        document.querySelector("#total").textContent =
+          ready + " of " + Object.keys(photos).length + " ready";
+      }
+      update();
+      for (const [file, desc] of Object.entries(photos)) {
+        const li = document.createElement("li");
+        li.innerHTML =
+          '<img alt=""><div><code>' + file + "</code><br>" + desc + "<br><b>Checking…</b></div>";
+        const image = li.querySelector("img"),
+          label = li.querySelector("b");
+        image.onload = () => {
+          ready++;
+          update();
+          label.className = "ok";
+          label.textContent = "Ready · " + image.naturalWidth + " × " + image.naturalHeight;
+        };
+        image.onerror = () => {
+          label.textContent = "Missing or unreadable";
+        };
+        image.src = "images/" + file;
+        document.querySelector("ul").append(li);
+      }
+    </script>
+  </body>
+</html>

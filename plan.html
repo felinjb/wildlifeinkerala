@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Plan your trip | Wildlife in Kerala</title>
+    <meta
+      name="description"
+      content="Prepare a personal Kerala itinerary enquiry for Wildlife in Kerala."
+    />
+    <link rel="icon" href="images/sun.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="contact.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body class="plan">
+    <header>
+      <a class="logo" href="index.html"
+        ><img src="images/sun.svg" alt="" /><span>Wildlife<small>in Kerala</small></span></a
+      >
+      <nav id="navigation">
+        <a href="journeys.html">Packages</a><a href="destinations.html">Destinations</a
+        ><a href="gallery.html">Gallery</a><a href="field-notes.html">Field notes</a
+        ><a href="about-us.html">About us</a>
+      </nav>
+      <a class="btn" href="plan.html">Plan your trip</a
+      ><button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+        <i></i><i></i>
+      </button>
+    </header>
+    <main>
+      <section class="split planner">
+        <div>
+          <small>Private journey planner</small>
+          <h1>Plan your trip</h1>
+          <p>Choose a route, dates and the species you’d like to see.</p>
+          <p id="status">Save your plan as a draft. Online enquiries are not open yet.</p>
+          <img loading="lazy" src="images/periyar-lake.webp" alt="Periyar Lake, Thekkady" />
+        </div>
+        <div>
+          <form>
+            <label
+              >Journey<select name="Journey">
+                <option data-id="custom" data-note="Flexible · Your choice of pace · Kerala">
+                  Custom Wildlife Holidays
+                </option>
+                <option
+                  data-id="4"
+                  data-note="10 days · Moderate walks · Kochi → Thattekkad → Munnar → Chinnar Wildlife Sanctuary → Thekkady → Kumarakom → Kochi"
+                >
+                  Wild Kerala Expedition
+                </option>
+                <option
+                  data-id="5"
+                  data-note="8 days · Moderate walks · Palakkad → Mukkali → Munnar → Chinnar Wildlife Sanctuary → Kochi"
+                >
+                  Western Ghats Endemic Mammals
+                </option>
+                <option
+                  data-id="0"
+                  data-note="8 days · Early starts and easy walks · Kochi → Thattekkad → Munnar → Kochi"
+                >
+                  Kerala Birding Holidays
+                </option>
+                <option
+                  data-id="6"
+                  data-note="7 days · Slow walks and early starts · Kozhikode → Sulthan Bathery → Muthanga → Tholpetty → Mananthavady → Kozhikode"
+                >
+                  Wildlife Photography Expedition
+                </option>
+                <option
+                  data-id="7"
+                  data-note="4 days · Gentle with optional walks · Kochi → Thekkady → Kochi"
+                >
+                  Elephant Encounters
+                </option>
+                <option
+                  data-id="1"
+                  data-note="6 days · Gentle with afternoon breaks · Kochi → Munnar → Thekkady → Kochi"
+                >
+                  Kerala Family Wildlife Holiday
+                </option>
+                <option
+                  data-id="8"
+                  data-note="9 days · Easy walks and boat outings · Kochi → Thattekkad → Thekkady → Kumarakom → Alappuzha → Kochi"
+                >
+                  Wildlife &amp; Backwaters
+                </option>
+                <option
+                  data-id="3"
+                  data-note="3 days · Vehicle outings and short walks · Sulthan Bathery → Muthanga → Tholpetty → Mananthavady"
+                >
+                  Wayanad Wildlife Safari
+                </option>
+                <option
+                  data-id="9"
+                  data-note="3 days · Active with longer walks · Kumily → Periyar Tiger Reserve → Kumily"
+                >
+                  Periyar Wilderness Experience
+                </option>
+              </select></label
+            >
+            <p id="routeHint" aria-live="polite"></p>
+            <div class="pair">
+              <label
+                >Travel dates<input
+                  name="Dates"
+                  required
+                  placeholder="Month or flexible"
+                  maxlength="80" /></label
+              ><label>Travellers<input name="Guests" required type="number" min="1" value="2" /></label>
+            </div>
+            <label
+              >Species or interests (optional)<input
+                name="Targets"
+                placeholder="Hornbills, elephants, tahr or photography"
+                maxlength="170" /></label
+            ><label
+              >Walking pace<select name="Pace">
+                <option>Flexible</option>
+                <option>Short, gentle walks</option>
+                <option>Moderate trails</option>
+                <option>Longer walks</option>
+              </select></label
+            ><label
+              >Pick-up point (optional)<input
+                name="Pickup"
+                placeholder="Airport, hotel or town"
+                maxlength="160" /></label
+            ><label
+              >Other needs (optional)<textarea
+                name="Preferences"
+                rows="4"
+                maxlength="600"
+                placeholder="Rooms, dietary requirements, accessibility or budget"
+              ></textarea>
+            </label>
+            <p>Your details stay on this page until you choose to save or share them.</p>
+            <button class="btn">Review trip plan</button>
+          </form>
+          <div hidden id="review">
+            <h2>Your trip plan</h2>
+            <textarea rows="12" readonly aria-label="Trip enquiry"></textarea>
+            <p>Your plan is ready to copy or download. Nothing has been sent or booked.</p>
+            <div class="actions">
+              <button>Edit</button><button>Copy</button
+              ><a class="btn" download="Kerala-enquiry.txt">Save draft</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="faq">
+        <h2>Before you book</h2>
+        <details>
+          <summary>How much will my trip cost?</summary>
+          <p>
+            We quote for your group. Dates, room choices, vehicle needs and guiding time affect the
+            price. Include a budget per person with your currency so we can suggest a route that fits.
+          </p>
+        </details>
+        <details>
+          <summary>What’s included?</summary>
+          <p>
+            Ask for a breakdown of stays, meals, transfers, guiding, reserve entry and camera fees. Only
+            the items listed in your written quote are included.
+          </p>
+        </details>
+        <details>
+          <summary>Can I request a particular guide or species?</summary>
+          <p>
+            Tell us your priorities. We check local guide availability and plan around suitable habitats.
+            Neither a specific guide nor a sighting can be guaranteed.
+          </p>
+        </details>
+        <details>
+          <summary>How do I confirm a booking?</summary>
+          <p>
+            Review the itinerary, cancellation terms and payment schedule with us first. Our travel
+            partner Rithu DMC handles payment after you accept the quote. Wait for written confirmation
+            before making onward arrangements.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a class="logo" href="index.html"
+        ><img src="images/sun.svg" alt="" /><span>Wildlife<small>in Kerala</small></span></a
+      >
+      <div>
+        <a href="journeys.html">Packages</a> <a href="destinations.html">Destinations</a>
+        <a href="gallery.html">Gallery</a> <a href="field-notes.html">Field notes</a>
+        <a href="about-us.html">About us</a>
+      </div>
+      <p>Wildlife in Kerala · India</p>
+    </footer>
+  </body>
+</html>
