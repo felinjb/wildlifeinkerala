@@ -38,7 +38,7 @@ if ($(".grid")) {
   function view(k) {
     i = (k + list.length) % list.length;
     let a = list[i].querySelector("img");
-    $(".viewer img").src = a.src;
+    $(".viewer img").src = a.dataset.large || a.src;
     $(".viewer img").alt = a.alt;
     $("output").textContent = a.alt;
     const route = a.dataset.trip;
@@ -160,11 +160,17 @@ if ($(".tiles")) {
     paused = motion.matches,
     over = false,
     timer;
+  let coverVisible = true;
+  const coverObserver = new IntersectionObserver(([entry]) => {
+    coverVisible = entry.isIntersecting;
+    schedule();
+  });
+  coverObserver.observe(row);
   function schedule() {
     clearTimeout(timer);
     pause.classList.toggle("off", paused);
     pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
-    if (!paused && !over && !document.hidden && !mod.open && !$("header.open"))
+    if (coverVisible && !paused && !over && !document.hidden && !mod.open && !$("header.open"))
       timer = setTimeout(() => rotate(1), 5000);
   }
   function redraw() {
@@ -236,6 +242,7 @@ if ($(".tiles")) {
     }
   };
   let start;
+  row.ontouchcancel = schedule;
   row.ontouchstart = (e) => {
     start = e.touches[0];
     clearTimeout(timer);
@@ -326,7 +333,7 @@ if ($(".tiles")) {
   function render() {
     results.replaceChildren();
     const items = choices.filter(([n, , keywords = ""]) =>
-          (n + " " + keywords).toLowerCase().includes(field.value.trim().toLowerCase()),
+          (n + " " + keywords).toLowerCase().includes(field.value.trim().toLowerCase().replace(/thattekad/g, "thattekkad")),
         );
     for (let [name, url] of items) {
       let a = document.createElement("a");

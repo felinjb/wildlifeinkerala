@@ -1,19 +1,23 @@
 @font-face {
   font-family: DM;
-  src: url(fonts/DMSans_400Regular.ttf);
+  src: url(fonts/DMSans_400Regular.woff2) format("woff2");
+  font-display: swap;
 }
 @font-face {
   font-family: DM;
-  src: url(fonts/DMSans_700Bold.ttf);
+  src: url(fonts/DMSans_700Bold.woff2) format("woff2");
+  font-display: swap;
   font-weight: 700;
 }
 @font-face {
   font-family: Fra;
-  src: url(fonts/Fraunces_400Regular.ttf);
+  src: url(fonts/Fraunces_400Regular.woff2) format("woff2");
+  font-display: swap;
 }
 @font-face {
   font-family: Pen;
-  src: url(fonts/CormorantGaramond_400Regular_Italic.ttf);
+  src: url(fonts/CormorantGaramond_400Regular_Italic.woff2) format("woff2");
+  font-display: swap;
 }
 * {
   box-sizing: border-box;
@@ -942,7 +946,7 @@ header .btn,
 }
 @font-face {
   font-family: Bebas;
-  src: url(fonts/Bebas.ttf);
+  src: url(fonts/Bebas.woff2) format("woff2");
   font-display: swap;
 }
 body {
@@ -1389,10 +1393,10 @@ body {
 .tile {
   aspect-ratio: 0.78;
 }
-.tile img[src="images/wayanad-elephants.webp"] {
+.tile img[src^="images/fast/wayanad-elephants-"] {
   object-position: 46% center;
 }
-.tile img[src="images/hornbill.webp"] {
+.tile img[src^="images/fast/hornbill-"] {
   object-position: center 25%;
 }
 .tile span {
@@ -1419,7 +1423,7 @@ body {
 .triplist .frame img {
   aspect-ratio: 1.75;
 }
-.frame img[src="images/hornbill.webp"] {
+.frame img[src^="images/fast/hornbill-"] {
   object-position: center 22%;
 }
 .triplist h3 {
@@ -1576,16 +1580,16 @@ body {
     gap: 2vw;
   }
 }
-img[src="images/nilgiri-tahr.webp"] {
+img[src^="images/fast/nilgiri-tahr-"] {
   object-position: 77% center;
 }
-img[src="images/leopard.webp"] {
+img[src^="images/fast/leopard-"] {
   object-position: 32% center;
 }
-.tile img[src="images/leopard.webp"] {
+.tile img[src^="images/fast/leopard-"] {
   object-position: 26% center;
 }
-.tile img[src="images/tiger.webp"] {
+.tile img[src^="images/fast/tiger-"] {
   object-position: 54% center;
 }
 .journeys .filters {
@@ -1662,3 +1666,9 @@ img[src="images/leopard.webp"] {
     aspect-ratio: 1.45;
   }
 }
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.index .scenery { animation: none; }
+.planner img { aspect-ratio: 16/9; }
+@media(max-width: 420px) { .pair { grid-template-columns: 1fr; } }

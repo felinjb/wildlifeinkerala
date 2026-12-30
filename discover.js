@@ -3,7 +3,7 @@
   const animals = [
     [
       "Bengal tiger",
-      "images/tiger.webp",
+      "tiger",
       "Wayanad · Forest and grassland",
       "A pugmark in the dust may be the closest you come to this elusive cat. Ask your guide how to read the signs along a safari track.",
       "wayanad",
@@ -12,7 +12,7 @@
     ],
     [
       "Asian elephant",
-      "images/elephants-cover.webp",
+      "elephants-cover",
       "Periyar · Lake margins",
       "Watch the shoreline from a boat. A moving patch of grey among the trees might be the first glimpse of a herd.",
       "elephant-encounters",
@@ -21,7 +21,7 @@
     ],
     [
       "Indian leopard",
-      "images/leopard.webp",
+      "leopard",
       "Wayanad · Wooded slopes",
       "Look for a silhouette on a rock or a branch. Even in daylight, a leopard’s rosettes blend into dappled shade. Sightings are rare.",
       "photography",
@@ -30,7 +30,7 @@
     ],
     [
       "Nilgiri tahr",
-      "images/nilgiri-tahr.webp",
+      "nilgiri-tahr",
       "Eravikulam · Mountain grasslands",
       "Scan steep ridges for small groups grazing on the slopes. The curve of a horn can give away an animal against the skyline.",
       "endemic-mammals",
@@ -39,7 +39,7 @@
     ],
     [
       "Great hornbill",
-      "images/hornbill.webp",
+      "hornbill",
       "Thattekkad · Evergreen canopy",
       "Listen for the heavy beat of wings and watch the crowns of fruiting trees for a flash of yellow.",
       "western-ghats",
@@ -48,7 +48,7 @@
     ],
     [
       "Lion-tailed macaque",
-      "images/lion-tailed-macaque.webp",
+      "lion-tailed-macaque",
       "Silent Valley · Rainforest",
       "Spend time looking up into the canopy. A silver mane frames the dark face of this primate found only in the Western Ghats.",
       "endemic-mammals",
@@ -63,7 +63,7 @@
       132,
       285,
       118,
-      "images/wayanad-elephants.webp",
+      "wayanad-elephants",
       "Look for gaur, deer and elephants on reserve outings at Muthanga or Tholpetty.",
       "wayanad",
       "Wayanad Wildlife Safari",
@@ -74,7 +74,7 @@
       205,
       308,
       173,
-      "images/lion-tailed-macaque.webp",
+      "lion-tailed-macaque",
       "Start at Mukkali for a guided rainforest visit. Watch the treetops for lion-tailed macaques.",
       "endemic-mammals",
       "Western Ghats Endemic Mammals",
@@ -85,7 +85,7 @@
       269,
       160,
       236,
-      "images/periyar-elephant.webp",
+      "periyar-elephant",
       "Plan a quiet stay near the reservoir and ask about guided walks to look for elephants and langurs.",
       "custom",
       "Custom Wildlife Holidays",
@@ -96,7 +96,7 @@
       321,
       125,
       304,
-      "images/hornbill.webp",
+      "hornbill",
       "Join a local birder for a lowland morning in search of hornbills, trogons and the Sri Lanka frogmouth.",
       "western-ghats",
       "Kerala Birding Holidays",
@@ -107,7 +107,7 @@
       331,
       386,
       331,
-      "images/munnar-tea-hills.jpg",
+      "munnar-tea-hills",
       "Explore shola forest edges for highland birds and visit nearby Eravikulam for Nilgiri tahr when open.",
       "highlands",
       "Kerala Family Wildlife Holiday",
@@ -118,7 +118,7 @@
       298,
       380,
       265,
-      "images/nilgiri-tahr.webp",
+      "nilgiri-tahr",
       "Cross the rain shadow to a drier forest. Look for grizzled giant squirrels in trees along the river.",
       "wild-kerala",
       "Wild Kerala Expedition",
@@ -129,7 +129,7 @@
       385,
       384,
       396,
-      "images/periyar-lake.webp",
+      "periyar-lake",
       "Choose a forest walk or a boat trip to watch the shore for elephants and waterbirds.",
       "periyar",
       "Periyar Wilderness Experience",
@@ -140,12 +140,13 @@
       378,
       158,
       419,
-      "images/kingfisher.webp",
+      "kingfisher",
       "Follow the wetland trails by Vembanad Lake and scan the shallows for herons and egrets.",
       "backwaters",
       "Wildlife & Backwaters",
     ],
   ];
+  const photo = (name, width) => "images/fast/" + name + "-" + width + ".webp";
   const go = (url, label) =>
     '<a class="go" href="' + url + '.html">' + label + '<span aria-hidden="true">↗</span></a>';
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -184,7 +185,7 @@
         '<img loading="lazy" alt="" style="object-position:' +
         pos +
         ' center" src="' +
-        pic +
+        photo(pic, 200) +
         '"><span>' +
         name +
         "</span>";
@@ -202,7 +203,11 @@
         }, 720);
       };
       el("backdrop").append(im);
-      im.src = pic;
+      im.decoding = "async";
+      const wide = pic === "elephants-cover" ? 1344 : 1440;
+      im.sizes = "(max-width:760px) 100vw, 71vw";
+      im.srcset = photo(pic,800) + " 800w, " + photo(pic,wide) + " " + wide + "w";
+      im.src = photo(pic,800);
       swap(
         "profile",
         "<h2>" + name + "</h2><strong>" + habitat + "</strong><p>" + copy + "</p>" + go(url, tour),
@@ -237,7 +242,7 @@
       swap(
         "place",
         '<img loading="lazy" src="' +
-          pic +
+          photo(pic, 800) +
           '" alt=""><small>Destination 0' +
           (i + 1) +
           " / 08</small><h3>" +
